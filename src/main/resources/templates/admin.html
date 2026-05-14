@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Admin Panel
+    </title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f7fc;
+            padding:40px;
+        }
+
+        .header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+        }
+
+        .header h1{
+            color:#1e3a5f;
+        }
+
+        .header a{
+            text-decoration:none;
+            background:#1e3a5f;
+            color:white;
+            padding:10px 18px;
+            border-radius:8px;
+        }
+
+        .table-container{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            overflow-x:auto;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        thead{
+            background:#1e3a5f;
+            color:white;
+        }
+
+        th{
+            padding:16px;
+            text-align:left;
+            font-size:15px;
+        }
+
+        td{
+            padding:16px;
+            border-bottom:1px solid #ddd;
+            color:#333;
+        }
+
+        tr:hover{
+            background:#f9fbff;
+        }
+
+        .pending{
+            background:#fff3cd;
+            color:#856404;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:14px;
+        }
+
+        .approved{
+            background:#d4edda;
+            color:#155724;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:14px;
+        }
+
+        .rejected{
+            background:#f8d7da;
+            color:#721c24;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:14px;
+        }
+
+        .approve-btn{
+            text-decoration:none;
+            background:#28a745;
+            color:white;
+            padding:8px 14px;
+            border-radius:6px;
+            margin-right:8px;
+            font-size:14px;
+        }
+
+        .reject-btn{
+            text-decoration:none;
+            background:#dc3545;
+            color:white;
+            padding:8px 14px;
+            border-radius:6px;
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>
+        Leave Requests
+    </h1>
+
+    <a href="/">
+        Back To Home
+    </a>
+
+</div>
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Student Name</th>
+
+            <th>USN</th>
+
+            <th>Leave Date</th>
+
+            <th>Reason</th>
+
+            <th>Status</th>
+
+            <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="leave : ${leaves}">
+
+            <td th:text="${leave.id}"></td>
+
+            <td th:text="${leave.studentName}"></td>
+
+            <td th:text="${leave.usn}"></td>
+
+            <td th:text="${leave.leaveDate}"></td>
+
+            <td th:text="${leave.reason}"></td>
+
+            <td>
+
+                <span th:if="${leave.status == 'Pending'}"
+                      class="pending">
+
+                    Pending
+
+                </span>
+
+                <span th:if="${leave.status == 'Approved'}"
+                      class="approved">
+
+                    Approved
+
+                </span>
+
+                <span th:if="${leave.status == 'Rejected'}"
+                      class="rejected">
+
+                    Rejected
+
+                </span>
+
+            </td>
+
+            <td>
+
+                <div th:if="${leave.status == 'Pending'}">
+
+                    <a th:href="@{/approve/{id}(id=${leave.id})}"
+                       class="approve-btn">
+
+                        Approve
+
+                    </a>
+
+                    <a th:href="@{/reject/{id}(id=${leave.id})}"
+                       class="reject-btn">
+
+                        Reject
+
+                    </a>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+console.log("Leave Management System Loaded Successfully");
