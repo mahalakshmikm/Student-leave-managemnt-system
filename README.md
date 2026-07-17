@@ -1,24 +1,27 @@
 # Student Leave Management System
 
-A web-based Leave Management System developed using Spring Boot that streamlines the student leave application and approval process. The system enables students to submit leave requests online while allowing administrators to review, approve, or reject requests through a centralized dashboard.
+A web-based Student Leave Management System developed using Spring Boot, Thymeleaf, MySQL, and Spring Data JPA. The application allows students to apply for leave, track leave status, and enables administrators to approve or reject leave requests.
 
 ---
 
 ## Features
 
-- Student Registration and Login
-- Apply for Leave
-- View Leave Status
-- Approve or Reject Leave Requests
-- Leave History Management
-- CRUD Operations
-- Responsive User Interface
-- Database Integration
-- MVC Architecture
+### Student
+- Apply for leave
+- Enter student details
+- Provide leave reason
+- Select leave date
+- Track leave status using student name
+
+### Admin
+- View all leave requests
+- Approve leave requests
+- Reject leave requests
+- Manage leave applications
 
 ---
 
-## Tech Stack
+## Technologies Used
 
 ### Backend
 - Java
@@ -27,17 +30,15 @@ A web-based Leave Management System developed using Spring Boot that streamlines
 - Spring Data JPA
 
 ### Frontend
-- HTML5
-- CSS3
+- HTML
+- CSS
 - Thymeleaf
 
 ### Database
 - MySQL
 
-### Tools
-- IntelliJ IDEA
+### Build Tool
 - Maven
-- Git & GitHub
 
 ---
 
@@ -45,34 +46,122 @@ A web-based Leave Management System developed using Spring Boot that streamlines
 
 ```
 src
- ├── controller
- ├── service
- ├── repository
- ├── entity
- ├── templates
- ├── static
- └── resources
+│
+├── controller
+│   ├── LeaveController.java
+│   └── WebController.java
+│
+├── entity
+│   └── Leave.java
+│
+├── repository
+│   └── LeaveRepository.java
+│
+├── service
+│   ├── LeaveService.java
+│   └── LeaveServiceImpl.java
+│
+├── templates
+│   ├── index.html
+│   ├── admin.html
+│   ├── track.html
+│   └── track-search.html
+│
+└── LeaveManagementApplication.java
 ```
 
 ---
 
-## Installation
+## Database Table
 
-1. Clone the repository
+### leave_request
 
-```bash
-git clone https://github.com/mahalakshmikm/Student-leave-management-system.git
+| Column | Type |
+|----------|------|
+| id | BIGINT |
+| student_name | VARCHAR |
+| usn | VARCHAR |
+| reason | VARCHAR |
+| leave_date | VARCHAR |
+| status | VARCHAR |
+
+---
+
+## API Endpoints
+
+### Apply Leave
+
+```
+POST /leave/apply
 ```
 
-2. Open the project in IntelliJ IDEA.
+### Get All Leaves
 
-3. Configure MySQL in `application.properties`.
+```
+GET /leave/all
+```
 
-4. Create the required database.
+### Approve Leave
 
-5. Run the Spring Boot application.
+```
+PUT /leave/approve/{id}
+```
 
-6. Open:
+### Reject Leave
+
+```
+PUT /leave/reject/{id}
+```
+
+---
+
+## Web Pages
+
+| URL | Description |
+|------|-------------|
+| / | Home Page |
+| /track-page | Search Leave Status |
+| /track | Display Leave Status |
+| /admin | Admin Dashboard |
+| /approve/{id} | Approve Leave |
+| /reject/{id} | Reject Leave |
+
+---
+
+## How to Run
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/yourusername/Student-Leave-Management-System.git
+```
+
+### 2. Open Project
+
+Open in IntelliJ IDEA or Eclipse.
+
+### 3. Configure Database
+
+Update `application.properties`
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/leave_management
+spring.datasource.username=root
+spring.datasource.password=yourpassword
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+```
+
+### 4. Run Application
+
+Run
+
+```
+LeaveManagementApplication.java
+```
+
+Application starts at
 
 ```
 http://localhost:8080
@@ -80,40 +169,14 @@ http://localhost:8080
 
 ---
 
-## How It Works
+## Future Improvements
 
-1. Student logs into the system.
-2. Student submits a leave application.
-3. The application is stored in the MySQL database.
-4. Administrator reviews the request.
-5. Leave is approved or rejected.
-6. Student can track the leave status.
-
----
-
-## Technologies Used
-
-- Java
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Thymeleaf
-- MySQL
-- HTML
-- CSS
-- Maven
-
----
-
-## Future Enhancements
-
-- Email Notifications
-- Spring Security Authentication
-- Role-Based Access Control
-- Leave Balance Management
-- Dashboard Analytics
-- REST API Support
-- JWT Authentication
+- Student Login
+- Admin Login
+- Faculty Approval
+- Email Notification
+- Leave History
+- PDF Report Generation
 
 ---
 
@@ -121,9 +184,12 @@ http://localhost:8080
 
 **Mahalakshmi K M**
 
-GitHub: https://github.com/mahalakshmikm
+Computer Science Engineering Student
 
----
+GSSS Institute of Engineering and Technology for Women
+
+Mysuru
+
 
 ## License
 
